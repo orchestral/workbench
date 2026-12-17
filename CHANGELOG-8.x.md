@@ -2,6 +2,18 @@
 
 This changelog references the relevant changes (bug and security fixes) done to `orchestra/workbench`.
 
+## 8.20.1
+
+Released: 2026-12-17
+
+### Changes
+
+* Update NPM Dependencies and assets.
+
+### Fixes
+
+* Fix `Orchestra\Workbench\Actions\ReplaceNamespaces` to replace each namespace only once, preventing duplicated `Workbench\` prefixes (e.g. `Workbench\Workbench\Database\Factories\UserFactory`) when files are replaced repeatedly.
+
 ## 8.20.0
 
 Released: 2026-09-24
