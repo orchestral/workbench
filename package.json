@@ -8,10 +8,10 @@
     },
     "devDependencies": {
         "@tailwindcss/forms": "^0.5.11",
-        "alpinejs": "^3.17.3",
-        "autoprefixer": "^10.6.1",
-        "laravel-vite-plugin": "^3.2.0",
-        "postcss": "^8.5.28",
+        "alpinejs": "^3.17.6",
+        "autoprefixer": "^10.7.1",
+        "laravel-vite-plugin": "^3.2.1",
+        "postcss": "^8.5.35",
         "tailwindcss": "^3.4.19",
         "vite": "^8.4.4"
     }
