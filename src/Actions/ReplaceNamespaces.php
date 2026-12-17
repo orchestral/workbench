@@ -62,9 +62,8 @@ class ReplaceNamespaces
             'Orchestra\Testbench\Factories\UserFactory' => $userFactory,
         ];
 
-        $this->filesystem->put(
-            $filename,
-            str_replace(array_keys($keywords), array_values($keywords), $this->filesystem->get($filename))
-        );
+        // `strtr()` replaces each keyword once, preferring the longest one: a replacement (e.g. `Workbench\Database\Factories\UserFactory`)
+        // isn't replaced again by a shorter keyword it contains (e.g. `Database\Factories\UserFactory`).
+        $this->filesystem->put($filename, strtr($this->filesystem->get($filename), $keywords));
     }
 }
