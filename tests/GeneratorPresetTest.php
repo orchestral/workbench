@@ -7,6 +7,7 @@ use Orchestra\Canvas\Core\PresetManager;
 use Orchestra\Canvas\Core\Presets\Preset;
 use Orchestra\Testbench\Concerns\WithWorkbench;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 use function Orchestra\Sidekick\Filesystem\join_paths;
 
@@ -15,6 +16,7 @@ class GeneratorPresetTest extends TestCase
     use WithWorkbench;
 
     /** @test */
+    #[Test]
     public function it_can_be_resolved_and_has_correct_signature()
     {
         $workingPath = realpath(__DIR__.'/../workbench');
@@ -44,6 +46,7 @@ class GeneratorPresetTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_cant_access_testing_path()
     {
         $this->expectException(BadMethodCallException::class);
@@ -53,6 +56,7 @@ class GeneratorPresetTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_cant_access_testing_namespace()
     {
         $this->expectException(BadMethodCallException::class);

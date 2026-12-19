@@ -3,6 +3,9 @@
 namespace Orchestra\Workbench\Tests\Actions;
 
 use Orchestra\Workbench\Actions\ModifyComposer;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RequiresOperatingSystem;
+use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 
 use function Orchestra\Sidekick\Filesystem\join_paths;
@@ -12,6 +15,8 @@ use function Orchestra\Sidekick\Filesystem\join_paths;
  *
  * @group composer
  */
+#[RequiresOperatingSystem('Linux|DAR')]
+#[Group('composer')]
 class ModifyComposerTest extends TestCase
 {
     /** {@inheritDoc} */
@@ -30,6 +35,7 @@ class ModifyComposerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_modify_composer_file()
     {
         $workingPath = join_paths(__DIR__, 'tmp');
@@ -52,6 +58,7 @@ class ModifyComposerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_throws_exception_when_composer_file_does_not_exists()
     {
         $workingPath = __DIR__;

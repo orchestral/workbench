@@ -2,6 +2,9 @@
 
 namespace Orchestra\Workbench\Tests\Console;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+
 class DevToolCommandTest extends CommandTestCase
 {
     /**
@@ -9,6 +12,8 @@ class DevToolCommandTest extends CommandTestCase
      *
      * @dataProvider environmentFileDataProviders
      */
+    #[Test]
+    #[DataProvider('environmentFileDataProviders')]
     public function it_can_run_devtool_command_with_installation(?string $answer, bool $createEnvironmentFile)
     {
         $this->artisan('workbench:devtool', ['--install' => true])
@@ -30,6 +35,8 @@ class DevToolCommandTest extends CommandTestCase
      *
      * @dataProvider environmentFileDataProviders
      */
+    #[Test]
+    #[DataProvider('environmentFileDataProviders')]
     public function it_can_run_devtool_command_with_basic_installation(?string $answer, bool $createEnvironmentFile)
     {
         $this->artisan('workbench:devtool', ['--install' => true, '--basic' => true])
@@ -47,6 +54,7 @@ class DevToolCommandTest extends CommandTestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_run_devtool_command_without_installation()
     {
         $this->artisan('workbench:devtool', ['--no-install' => true])
@@ -58,6 +66,7 @@ class DevToolCommandTest extends CommandTestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_be_installed_with_no_interaction_options()
     {
         $this->artisan('workbench:devtool', ['--no-install' => true, '--no-interaction' => true])
