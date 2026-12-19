@@ -9,6 +9,8 @@ use Orchestra\Workbench\RecipeManager;
 use Orchestra\Workbench\Recipes\AssetPublishCommand;
 use Orchestra\Workbench\Recipes\Command;
 use Orchestra\Workbench\WorkbenchServiceProvider;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class RecipeManagerTest extends TestCase
 {
@@ -28,6 +30,7 @@ class RecipeManagerTest extends TestCase
      *
      * @depends('it_can_check_for_valid_commands')
      */
+    #[Test]
     public function it_can_be_resolved()
     {
         tap($this->app->make(RecipeManagerContract::class), function ($manager) {
@@ -68,6 +71,8 @@ class RecipeManagerTest extends TestCase
      *
      * @dataProvider validCommands
      */
+    #[Test]
+    #[DataProvider('validCommands')]
     public function it_can_check_for_valid_commands(string $command)
     {
         tap($this->app->make(RecipeManagerContract::class), function ($manager) use ($command) {
@@ -80,6 +85,8 @@ class RecipeManagerTest extends TestCase
      *
      * @dataProvider invalidCommands
      */
+    #[Test]
+    #[DataProvider('invalidCommands')]
     public function it_can_check_for_invalid_commands(string $command)
     {
         tap($this->app->make(RecipeManagerContract::class), function ($manager) use ($command) {
@@ -88,6 +95,7 @@ class RecipeManagerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_check_for_valid_custom_commands()
     {
         tap($this->app->make(RecipeManagerContract::class), function ($manager) {
@@ -98,6 +106,7 @@ class RecipeManagerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_check_for_invalid_custom_commands()
     {
         tap($this->app->make(RecipeManagerContract::class), function ($manager) {
@@ -108,6 +117,7 @@ class RecipeManagerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_generate_anonymous_command()
     {
         tap($this->app->make(RecipeManagerContract::class), function ($manager) {

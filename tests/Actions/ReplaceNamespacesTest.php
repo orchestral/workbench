@@ -4,6 +4,8 @@ namespace Orchestra\Workbench\Tests\Actions;
 
 use Illuminate\Filesystem\Filesystem;
 use Orchestra\Workbench\Actions\ReplaceNamespaces;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 use function Orchestra\Sidekick\Filesystem\join_paths;
 
@@ -25,6 +27,8 @@ class ReplaceNamespacesTest extends TestCase
      *
      * @dataProvider userFactoryDataProvider
      */
+    #[Test]
+    #[DataProvider('userFactoryDataProvider')]
     public function it_can_replace_user_factory_namespace(string $given)
     {
         $filename = join_paths(__DIR__, 'tmp', 'DatabaseSeeder.php');
@@ -37,6 +41,7 @@ class ReplaceNamespacesTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_does_not_replace_namespaces_already_replaced()
     {
         $filename = join_paths(__DIR__, 'tmp', 'DatabaseSeeder.php');

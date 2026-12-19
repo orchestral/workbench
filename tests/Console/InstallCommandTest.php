@@ -3,6 +3,8 @@
 namespace Orchestra\Workbench\Tests\Console;
 
 use Illuminate\Filesystem\Filesystem;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 use function Orchestra\Sidekick\Filesystem\join_paths;
 use function Orchestra\Testbench\default_skeleton_path;
@@ -14,6 +16,8 @@ class InstallCommandTest extends CommandTestCase
      *
      * @dataProvider environmentFileDataProviders
      */
+    #[Test]
+    #[DataProvider('environmentFileDataProviders')]
     public function it_can_run_installation_command_with_devtool(?string $answer, bool $createEnvironmentFile)
     {
         $this->artisan('workbench:install', ['--devtool' => true])
@@ -35,6 +39,8 @@ class InstallCommandTest extends CommandTestCase
      *
      * @dataProvider environmentFileDataProviders
      */
+    #[Test]
+    #[DataProvider('environmentFileDataProviders')]
     public function it_can_run_installation_command_with_devtool_without_workbench_prefix(?string $answer, bool $createEnvironmentFile)
     {
         $this->artisan('workbench:install', ['--devtool' => true])
@@ -56,6 +62,8 @@ class InstallCommandTest extends CommandTestCase
      *
      * @dataProvider environmentFileDataProviders
      */
+    #[Test]
+    #[DataProvider('environmentFileDataProviders')]
     public function it_can_run_installation_command_without_devtool(?string $answer, bool $createEnvironmentFile)
     {
         $this->artisan('workbench:install', ['--no-devtool' => true])
@@ -76,6 +84,8 @@ class InstallCommandTest extends CommandTestCase
      *
      * @dataProvider environmentFileDataProviders
      */
+    #[Test]
+    #[DataProvider('environmentFileDataProviders')]
     public function it_can_run_basic_installation_command_without_devtool(?string $answer, bool $createEnvironmentFile)
     {
         $this->artisan('workbench:install', ['--basic' => true, '--no-devtool' => true])
@@ -92,6 +102,7 @@ class InstallCommandTest extends CommandTestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_ignore_generating_environment_file_if_it_already_exists()
     {
         $filesystem = new Filesystem;
@@ -117,6 +128,7 @@ class InstallCommandTest extends CommandTestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_be_installed_with_no_interaction_options()
     {
         $this->artisan('workbench:install', ['--basic' => true, '--no-devtool' => true, '--no-interaction' => true])

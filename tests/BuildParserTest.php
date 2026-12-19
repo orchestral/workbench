@@ -6,6 +6,8 @@ use Orchestra\Testbench\Concerns\WithWorkbench;
 use Orchestra\Testbench\TestCase;
 use Orchestra\Workbench\BuildParser;
 use Orchestra\Workbench\Workbench;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Workbench\Database\Seeders\DatabaseSeeder;
 
 class BuildParserTest extends TestCase
@@ -17,6 +19,8 @@ class BuildParserTest extends TestCase
      *
      * @dataProvider buildDataProvider
      */
+    #[Test]
+    #[DataProvider('buildDataProvider')]
     public function it_can_parse_build_steps($given, array $expected)
     {
         $steps = BuildParser::make(value($given));

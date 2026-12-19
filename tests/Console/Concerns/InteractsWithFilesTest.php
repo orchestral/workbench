@@ -6,6 +6,7 @@ use Illuminate\Filesystem\Filesystem;
 use Mockery as m;
 use Orchestra\Testbench\Concerns\InteractsWithMockery;
 use Orchestra\Workbench\Console\Concerns\InteractsWithFiles;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class InteractsWithFilesTest extends TestCase
@@ -22,6 +23,7 @@ class InteractsWithFilesTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_replace_contents()
     {
         $filesystem = m::mock(Filesystem::class);

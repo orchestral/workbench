@@ -10,6 +10,7 @@ use Orchestra\Testbench\Factories\UserFactory;
 use Orchestra\Testbench\Foundation\Config;
 use Orchestra\Testbench\TestCase;
 use Orchestra\Workbench\WorkbenchServiceProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 #[WithConfig('app.key', 'AckfSECXIvnK5r28GVIWUAxmbBSjTsmF')]
 #[WithConfig('database.default', 'testing')]
@@ -43,6 +44,7 @@ class WorkbenchControllerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_get_current_user_information()
     {
         $user = UserFactory::new()->create();
@@ -58,6 +60,7 @@ class WorkbenchControllerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_get_current_user_information_without_authenticated_user_return_empty_array()
     {
         $user = UserFactory::new()->create();
@@ -69,6 +72,7 @@ class WorkbenchControllerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_authenticate_a_user()
     {
         $user = UserFactory::new()->create();
@@ -83,6 +87,7 @@ class WorkbenchControllerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_authenticate_a_user_using_email()
     {
         $user = UserFactory::new()->create();
@@ -97,6 +102,7 @@ class WorkbenchControllerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_deauthenticate_a_user()
     {
         $user = UserFactory::new()->create();
@@ -111,6 +117,7 @@ class WorkbenchControllerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_automatically_authenticate_a_user()
     {
         $user = UserFactory::new()->create();
@@ -128,6 +135,7 @@ class WorkbenchControllerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_automatically_authenticate_a_user_using_email()
     {
         $user = UserFactory::new()->create();
@@ -145,6 +153,7 @@ class WorkbenchControllerTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function it_can_automatically_deauthenticate_a_user()
     {
         $user = UserFactory::new()->create();
