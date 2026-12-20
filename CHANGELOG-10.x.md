@@ -2,6 +2,15 @@
 
 This changelog references the relevant changes (bug and security fixes) done to `orchestra/workbench`.
 
+## 10.3.2
+
+Released: 2026-12-20
+
+### Changes
+
+* sync skeleton.
+* Publish workbench auth assets to public/vendor/orchestra/workbench.
+
 ## 10.3.1
 
 Released: 2026-12-17
