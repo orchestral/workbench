@@ -8,7 +8,7 @@ Released: 2026-12-20
 
 ### Changes
 
-* sync skeleton.
+* Sync skeleton.
 * Publish workbench auth assets to public/vendor/orchestra/workbench.
 
 ## 8.20.1
